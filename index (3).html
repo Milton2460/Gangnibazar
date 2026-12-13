@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>গাংনী বাজার | Gangni Bazar</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7f5;color:#222}
+header{background:#087a46;color:white;padding:18px 14px}
+.brand{font-size:27px;font-weight:bold}
+header p{margin:5px 0 0;font-size:13px}
+.search{padding:14px;background:white}
+.search input{width:100%;padding:13px;border:1px solid #ddd;border-radius:8px;font-size:16px}
+nav{display:flex;gap:9px;overflow-x:auto;padding:12px;background:white}
+nav a{white-space:nowrap;text-decoration:none;background:#e7f5ec;color:#087a46;padding:9px 13px;border-radius:20px;font-size:13px}
+.banner{margin:14px;padding:22px;background:#087a46;color:white;border-radius:12px}
+.banner h2{margin:0 0 8px;font-size:23px}
+.banner p{font-size:14px;line-height:1.6}
+h3{padding:0 14px;margin-bottom:10px}
+.categories,.products{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:12px}
+.category,.product{background:white;border-radius:10px;padding:14px;text-align:center;box-shadow:0 2px 7px #0000000c}
+.category .emoji{font-size:35px}
+.category b{display:block;margin-top:8px;font-size:14px}
+.product .photo{font-size:48px;background:#f2f6f3;padding:18px;border-radius:8px}
+.product h4{margin:10px 0 5px}
+.price{color:#087a46;font-weight:bold}
+.product button,.order button{border:0;background:#087a46;color:white;padding:10px;border-radius:7px;width:100%;margin-top:9px;font-size:14px}
+.info{margin:14px;padding:16px;background:white;border-radius:10px;line-height:1.8;font-size:14px}
+footer{background:#173b2b;color:white;text-align:center;padding:22px;font-size:13px;line-height:1.8}
+#cart{background:#fff;margin:14px;padding:15px;border-radius:10px}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">🛍️ গাংনী বাজার</div>
+ <p>Gangni Bazar — আপনার বিশ্বস্ত অনলাইন শপ</p>
+</header>
+<div class="search">
+ <input id="search" type="search" placeholder="🔍 আপনার পছন্দের পণ্য খুঁজুন..." oninput="searchProducts()">
+</div>
+<nav>
+ <a href="#categories">ক্যাটাগরি</a><a href="#products">পণ্যসমূহ</a>
+ <a href="#cart">শপিং কার্ট</a><a href="#delivery">ডেলিভারি</a>
+</nav>
+<section class="banner">
+ <h2>স্বাগতম গাংনী বাজারে!</h2>
+ <p>মোবাইল, ইলেকট্রনিক্স, কসমেটিকস, নিত্যপ্রয়োজনীয় ও বিদেশি পণ্য — সবকিছু এক ঠিকানায়।</p>
+ <b>🚚 সারা বাংলাদেশে ডেলিভারি</b>
+</section>
+<h3 id="categories">🛒 পণ্যের ক্যাটাগরি</h3>
+<div class="categories">
+ <div class="category"><div class="emoji">📱</div><b>বাটন মোবাইল</b></div>
+ <div class="category"><div class="emoji">🎧</div><b>মোবাইল এক্সেসরিজ</b></div>
+ <div class="category"><div class="emoji">🔌</div><b>ইলেকট্রনিক্স</b></div>
+ <div class="category"><div class="emoji">💄</div><b>কসমেটিকস</b></div>
+ <div class="category"><div class="emoji">🛍️</div><b>নিত্যপ্রয়োজনীয়</b></div>
+ <div class="category"><div class="emoji">🍯</div><b>মধু ও তেল</b></div>
+ <div class="category"><div class="emoji">🇨🇳</div><b>চায়না পণ্য</b></div>
+ <div class="category"><div class="emoji">🇯🇵</div><b>জাপানিজ পণ্য</b></div>
+</div>
+<h3 id="products">⭐ আমাদের পণ্য</h3>
+<div class="products" id="productList">
+ <div class="product" data-name="বাটন মোবাইল"><div class="photo">📱</div><h4>বাটন মোবাইল</h4><p>পণ্যের মূল্য জানতে যোগাযোগ করুন</p><button onclick="addCart('বাটন মোবাইল')">কার্টে যোগ করুন</button></div>
+ <div class="product" data-name="মোবাইল চার্জার"><div class="photo">🔌</div><h4>মোবাইল চার্জার</h4><p>পণ্যের মূল্য জানতে যোগাযোগ করুন</p><button onclick="addCart('মোবাইল চার্জার')">কার্টে যোগ করুন</button></div>
+ <div class="product" data-name="ইয়ারফোন"><div class="photo">🎧</div><h4>ইয়ারফোন</h4><p>পণ্যের মূল্য জানতে যোগাযোগ করুন</p><button onclick="addCart('ইয়ারফোন')">কার্টে যোগ করুন</button></div>
+ <div class="product" data-name="মধু"><div class="photo">🍯</div><h4>প্রাকৃতিক মধু</h4><p>পণ্যের মূল্য জানতে যোগাযোগ করুন</p><button onclick="addCart('মধু')">কার্টে যোগ করুন</button></div>
+</div>
+<div id="cart"><h3>🛒 আপনার শপিং কার্ট</h3><div id="cartItems">এখনো কোনো পণ্য যোগ করা হয়নি।</div></div>
+<div class="info" id="delivery">
+ <h3>🚚 ডেলিভারি ও পেমেন্ট</h3>
+ <b>সাধারণ পণ্য:</b> ক্যাশ অন ডেলিভারি।<br>
+ <b>বিদেশি পণ্য:</b> ১০% অগ্রিম জামানত এবং বাকি ৯০% পণ্য হাতে পেয়ে পরিশোধ।<br>
+ <b>পেমেন্ট:</b> বিকাশ ও নগদ (ব্যবসায়িক নম্বর পরে যুক্ত হবে)।<br>
+ <b>ডেলিভারি:</b> বাংলাদেশের ৬৪ জেলায়।
+</div>
+<footer><b>গাংনী বাজার | Gangni Bazar</b><br>আপনার বিশ্বস্ত অনলাইন শপিং ঠিকানা<br>© 2026 Gangni Bazar. All Rights Reserved.</footer>
+<script>
+let cart=[];
+function addCart(name){cart.push(name);document.getElementById('cartItems').innerHTML=cart.map((x,i)=>'<div>'+(i+1)+'. '+x+'</div>').join('');}
+function searchProducts(){let q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('.product').forEach(p=>{p.style.display=p.dataset.name.toLowerCase().includes(q)?'block':'none';});}
+</script>
+</body>
+</html>
