@@ -6,6 +6,7 @@
 <title>গাংনী বাজার | Gangni Bazar</title>
 <style>
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{margin:0;font-family:Arial,sans-serif;background:#f5f7f5;color:#222}
 header{background:#087a46;color:white;padding:18px 14px}
 .brand{font-size:27px;font-weight:bold}
@@ -20,15 +21,30 @@ nav a{white-space:nowrap;text-decoration:none;background:#e7f5ec;color:#087a46;p
 h3{padding:0 14px;margin-bottom:10px}
 .categories,.products{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:12px}
 .category,.product{background:white;border-radius:10px;padding:14px;text-align:center;box-shadow:0 2px 7px #0000000c}
+.category{border:2px solid transparent;cursor:pointer}
+.category.active{border-color:#087a46;background:#e7f5ec}
 .category .emoji{font-size:35px}
 .category b{display:block;margin-top:8px;font-size:14px}
 .product .photo{font-size:48px;background:#f2f6f3;padding:18px;border-radius:8px}
 .product h4{margin:10px 0 5px}
 .price{color:#087a46;font-weight:bold}
-.product button,.order button{border:0;background:#087a46;color:white;padding:10px;border-radius:7px;width:100%;margin-top:9px;font-size:14px}
+.product button,.order button,.cart-action{border:0;background:#087a46;color:white;padding:10px;border-radius:7px;width:100%;margin-top:9px;font-size:14px;cursor:pointer}
+.product button:active,.order button:active{opacity:.8}
 .info{margin:14px;padding:16px;background:white;border-radius:10px;line-height:1.8;font-size:14px}
 footer{background:#173b2b;color:white;text-align:center;padding:22px;font-size:13px;line-height:1.8}
 #cart{background:#fff;margin:14px;padding:15px;border-radius:10px}
+#cart h3,.info h3{padding:0}
+.cart-row{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #eee;padding:10px 0}
+.cart-row button{border:0;border-radius:5px;padding:7px 10px;background:#eee;cursor:pointer}
+.cart-total{font-weight:bold;color:#087a46;margin-top:12px}
+.small-btn{background:#eee!important;color:#222!important;width:auto!important;margin:0!important}
+.empty{color:#666;padding:10px 0}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.section-head button{margin:0 12px 8px 0;border:0;background:#e7f5ec;color:#087a46;border-radius:20px;padding:8px 12px}
+#orderForm{display:none;margin-top:14px}
+#orderForm input,#orderForm textarea,#orderForm select{width:100%;padding:11px;margin:6px 0 10px;border:1px solid #ddd;border-radius:7px;font-size:15px}
+.notice{background:#fff8df;padding:10px;border-radius:7px;font-size:13px;line-height:1.6}
+@media(min-width:650px){.categories,.products{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
@@ -49,24 +65,42 @@ footer{background:#173b2b;color:white;text-align:center;padding:22px;font-size:1
  <b>🚚 সারা বাংলাদেশে ডেলিভারি</b>
 </section>
 <h3 id="categories">🛒 পণ্যের ক্যাটাগরি</h3>
-<div class="categories">
- <div class="category"><div class="emoji">📱</div><b>বাটন মোবাইল</b></div>
- <div class="category"><div class="emoji">🎧</div><b>মোবাইল এক্সেসরিজ</b></div>
- <div class="category"><div class="emoji">🔌</div><b>ইলেকট্রনিক্স</b></div>
- <div class="category"><div class="emoji">💄</div><b>কসমেটিকস</b></div>
- <div class="category"><div class="emoji">🛍️</div><b>নিত্যপ্রয়োজনীয়</b></div>
- <div class="category"><div class="emoji">🍯</div><b>মধু ও তেল</b></div>
- <div class="category"><div class="emoji">🇨🇳</div><b>চায়না পণ্য</b></div>
- <div class="category"><div class="emoji">🇯🇵</div><b>জাপানিজ পণ্য</b></div>
+<div class="categories" id="categoryList">
+ <div class="category" role="button" tabindex="0" onclick="filterCategory('বাটন মোবাইল',this)" onkeydown="keyFilter(event,'বাটন মোবাইল',this)"><div class="emoji">📱</div><b>বাটন মোবাইল</b></div>
+ <div class="category" role="button" tabindex="0" onclick="filterCategory('মোবাইল এক্সেসরিজ',this)" onkeydown="keyFilter(event,'মোবাইল এক্সেসরিজ',this)"><div class="emoji">🎧</div><b>মোবাইল এক্সেসরিজ</b></div>
+ <div class="category" role="button" tabindex="0" onclick="filterCategory('ইলেকট্রনিক্স',this)" onkeydown="keyFilter(event,'ইলেকট্রনিক্স',this)"><div class="emoji">🔌</div><b>ইলেকট্রনিক্স</b></div>
+ <div class="category" role="button" tabindex="0" onclick="filterCategory('কসমেটিকস',this)" onkeydown="keyFilter(event,'কসমেটিকস',this)"><div class="emoji">💄</div><b>কসমেটিকস</b></div>
+ <div class="category" role="button" tabindex="0" onclick="filterCategory('নিত্যপ্রয়োজনীয়',this)" onkeydown="keyFilter(event,'নিত্যপ্রয়োজনীয়',this)"><div class="emoji">🛍️</div><b>নিত্যপ্রয়োজনীয়</b></div>
+ <div class="category" role="button" tabindex="0" onclick="filterCategory('মধু ও তেল',this)" onkeydown="keyFilter(event,'মধু ও তেল',this)"><div class="emoji">🍯</div><b>মধু ও তেল</b></div>
+ <div class="category" role="button" tabindex="0" onclick="filterCategory('চায়না পণ্য',this)" onkeydown="keyFilter(event,'চায়না পণ্য',this)"><div class="emoji">🇨🇳</div><b>চায়না পণ্য</b></div>
+ <div class="category" role="button" tabindex="0" onclick="filterCategory('জাপানিজ পণ্য',this)" onkeydown="keyFilter(event,'জাপানিজ পণ্য',this)"><div class="emoji">🇯🇵</div><b>জাপানিজ পণ্য</b></div>
 </div>
-<h3 id="products">⭐ আমাদের পণ্য</h3>
+<div class="section-head">
+ <h3 id="products">⭐ আমাদের পণ্য</h3>
+ <button type="button" onclick="showAllProducts()">সব পণ্য দেখুন</button>
+</div>
 <div class="products" id="productList">
- <div class="product" data-name="বাটন মোবাইল"><div class="photo">📱</div><h4>বাটন মোবাইল</h4><p>পণ্যের মূল্য জানতে যোগাযোগ করুন</p><button onclick="addCart('বাটন মোবাইল')">কার্টে যোগ করুন</button></div>
- <div class="product" data-name="মোবাইল চার্জার"><div class="photo">🔌</div><h4>মোবাইল চার্জার</h4><p>পণ্যের মূল্য জানতে যোগাযোগ করুন</p><button onclick="addCart('মোবাইল চার্জার')">কার্টে যোগ করুন</button></div>
- <div class="product" data-name="ইয়ারফোন"><div class="photo">🎧</div><h4>ইয়ারফোন</h4><p>পণ্যের মূল্য জানতে যোগাযোগ করুন</p><button onclick="addCart('ইয়ারফোন')">কার্টে যোগ করুন</button></div>
- <div class="product" data-name="মধু"><div class="photo">🍯</div><h4>প্রাকৃতিক মধু</h4><p>পণ্যের মূল্য জানতে যোগাযোগ করুন</p><button onclick="addCart('মধু')">কার্টে যোগ করুন</button></div>
+ <div class="product" data-name="বাটন মোবাইল" data-category="বাটন মোবাইল"><div class="photo">📱</div><h4>বাটন মোবাইল</h4><p>পণ্যের মূল্য জানতে যোগাযোগ করুন</p><button onclick="addCart('বাটন মোবাইল')">কার্টে যোগ করুন</button></div>
+ <div class="product" data-name="মোবাইল চার্জার" data-category="মোবাইল এক্সেসরিজ"><div class="photo">🔌</div><h4>মোবাইল চার্জার</h4><p>পণ্যের মূল্য জানতে যোগাযোগ করুন</p><button onclick="addCart('মোবাইল চার্জার')">কার্টে যোগ করুন</button></div>
+ <div class="product" data-name="ইয়ারফোন" data-category="মোবাইল এক্সেসরিজ"><div class="photo">🎧</div><h4>ইয়ারফোন</h4><p>পণ্যের মূল্য জানতে যোগাযোগ করুন</p><button onclick="addCart('ইয়ারফোন')">কার্টে যোগ করুন</button></div>
+ <div class="product" data-name="প্রাকৃতিক মধু" data-category="মধু ও তেল"><div class="photo">🍯</div><h4>প্রাকৃতিক মধু</h4><p>পণ্যের মূল্য জানতে যোগাযোগ করুন</p><button onclick="addCart('প্রাকৃতিক মধু')">কার্টে যোগ করুন</button></div>
 </div>
-<div id="cart"><h3>🛒 আপনার শপিং কার্ট</h3><div id="cartItems">এখনো কোনো পণ্য যোগ করা হয়নি।</div></div>
+<div id="cart">
+ <h3>🛒 আপনার শপিং কার্ট</h3>
+ <div id="cartItems" class="empty">এখনো কোনো পণ্য যোগ করা হয়নি।</div>
+ <div id="cartTotal" class="cart-total"></div>
+ <button class="cart-action" id="checkoutBtn" onclick="toggleOrderForm()" style="display:none">অর্ডার করতে এগিয়ে যান</button>
+ <form id="orderForm" onsubmit="placeOrder(event)">
+  <h3>📦 অর্ডারের তথ্য</h3>
+  <label>আপনার নাম</label><input id="customerName" required>
+  <label>মোবাইল নম্বর</label><input id="customerPhone" type="tel" required>
+  <label>সম্পূর্ণ ঠিকানা</label><textarea id="customerAddress" rows="3" required></textarea>
+  <label>পেমেন্ট পদ্ধতি</label>
+  <select id="payment"><option>ক্যাশ অন ডেলিভারি</option><option>বিদেশি পণ্য — ১০% অগ্রিম (ব্যবসায়িক নম্বর পরে যুক্ত হবে)</option></select>
+  <button type="submit">অর্ডার নিশ্চিত করুন</button>
+  <p class="notice">এটি আপাতত পরীক্ষামূলক অর্ডার ফরম। অর্ডার এখনো কোনো সার্ভারে জমা হয় না। অনলাইন অর্ডার গ্রহণ চালু করতে ডেটাবেজ ও ব্যবসার যোগাযোগ নম্বর যুক্ত করতে হবে।</p>
+ </form>
+</div>
 <div class="info" id="delivery">
  <h3>🚚 ডেলিভারি ও পেমেন্ট</h3>
  <b>সাধারণ পণ্য:</b> ক্যাশ অন ডেলিভারি।<br>
@@ -77,8 +111,52 @@ footer{background:#173b2b;color:white;text-align:center;padding:22px;font-size:1
 <footer><b>গাংনী বাজার | Gangni Bazar</b><br>আপনার বিশ্বস্ত অনলাইন শপিং ঠিকানা<br>© 2026 Gangni Bazar. All Rights Reserved.</footer>
 <script>
 let cart=[];
-function addCart(name){cart.push(name);document.getElementById('cartItems').innerHTML=cart.map((x,i)=>'<div>'+(i+1)+'. '+x+'</div>').join('');}
-function searchProducts(){let q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('.product').forEach(p=>{p.style.display=p.dataset.name.toLowerCase().includes(q)?'block':'none';});}
+let activeCategory='';
+function addCart(name){
+ const found=cart.find(x=>x.name===name);
+ if(found) found.qty++;
+ else cart.push({name,qty:1});
+ renderCart();
+ document.getElementById('cart').scrollIntoView({behavior:'smooth'});
+}
+function renderCart(){
+ const box=document.getElementById('cartItems');
+ if(!cart.length){box.className='empty';box.textContent='এখনো কোনো পণ্য যোগ করা হয়নি.';document.getElementById('cartTotal').textContent='';document.getElementById('checkoutBtn').style.display='none';document.getElementById('orderForm').style.display='none';return;}
+ box.className='';
+ box.innerHTML=cart.map((x,i)=>`<div class="cart-row"><span>${i+1}. ${x.name} × ${x.qty}</span><span><button type="button" onclick="changeQty(${i},-1)">−</button> <button type="button" onclick="changeQty(${i},1)">+</button> <button type="button" onclick="removeItem(${i})">বাদ দিন</button></span></div>`).join('');
+ document.getElementById('cartTotal').textContent='মোট পণ্য: '+cart.reduce((n,x)=>n+x.qty,0)+'টি (মূল্য পণ্য যোগ করার পর নির্ধারণ হবে)';
+ document.getElementById('checkoutBtn').style.display='block';
+}
+function changeQty(i,delta){cart[i].qty+=delta;if(cart[i].qty<=0)cart.splice(i,1);renderCart();}
+function removeItem(i){cart.splice(i,1);renderCart();}
+function toggleOrderForm(){const f=document.getElementById('orderForm');f.style.display=f.style.display==='block'?'none':'block';if(f.style.display==='block')f.scrollIntoView({behavior:'smooth',block:'center'});}
+function placeOrder(e){
+ e.preventDefault();
+ const summary=cart.map(x=>x.name+' × '+x.qty).join(', ');
+ alert('আপনার অর্ডারের তথ্য এই ডিভাইসে প্রস্তুত হয়েছে।\\nপণ্য: '+summary+'\\n\\nসতর্কতা: ওয়েবসাইটে ডেটাবেজ/অর্ডার সার্ভার যুক্ত না হওয়া পর্যন্ত অর্ডার দোকানে পৌঁছাবে না।');
+}
+function searchProducts(){
+ const q=document.getElementById('search').value.trim().toLowerCase();
+ document.querySelectorAll('.product').forEach(p=>{
+  const match=(p.dataset.name+' '+p.dataset.category).toLowerCase().includes(q);
+  p.style.display=match && (!activeCategory||p.dataset.category===activeCategory)?'block':'none';
+ });
+}
+function filterCategory(category,el){
+ activeCategory=category;
+ document.querySelectorAll('.category').forEach(c=>c.classList.remove('active'));
+ el.classList.add('active');
+ searchProducts();
+ document.getElementById('products').scrollIntoView({behavior:'smooth'});
+}
+function keyFilter(e,category,el){if(e.key==='Enter'||e.key===' '){e.preventDefault();filterCategory(category,el);}}
+function showAllProducts(){
+ activeCategory='';
+ document.querySelectorAll('.category').forEach(c=>c.classList.remove('active'));
+ document.getElementById('search').value='';
+ document.querySelectorAll('.product').forEach(p=>p.style.display='block');
+ document.getElementById('products').scrollIntoView({behavior:'smooth'});
+}
 </script>
 </body>
 </html>
